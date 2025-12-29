@@ -1,4 +1,27 @@
-export function fn() {
-  return "Hello, tsdown!";
-}
-console.log(fn());
+import { toIntl } from "./utils/number-conversions";
+
+console.log(toIntl("1,00,000"));
+console.log(toIntl("100000"));
+console.log(toIntl("10,00,000"));
+console.log(toIntl("1,00,00,000"));
+console.log(toIntl("12,34,567"));
+console.log(toIntl("9,99,99,999"));
+console.log(toIntl("0"));
+console.log(toIntl("20"));
+console.log(toIntl("100"));
+console.log(toIntl("1,000"));
+console.log(toIntl("1,00,00,00,000"));
+console.log(toIntl("10,00,000.50"));
+// console.log(toIntl(true));
+// console.log(toIntl(false));
+// console.log(toIntl(null));
+// console.log(toIntl(undefined));
+console.log(toIntl(NaN));
+console.log(toIntl(Infinity));
+console.log(toIntl(-Infinity));
+console.log(toIntl(0));
+console.log(toIntl(1));
+console.log(toIntl(1.5));
+console.log(toIntl(1.5));
+console.log(toIntl(100000));
+console.log(toIntl(1234567));
