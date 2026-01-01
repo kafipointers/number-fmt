@@ -1,1 +1,1 @@
-export { toIntl } from "./number-conversions";
+export { convertToInternationalFormat } from "./number-conversions";

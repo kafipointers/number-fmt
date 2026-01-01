@@ -1,7 +1,8 @@
 /**
  * Detects if a string follows Indian number format
  * Indian format: First 3 digits from right, then groups of 2
- * Example: "1,00,000" or "1,00,00,000"
+ * The first part (leftmost) can be 1-2 digits, all other parts must be 2 digits
+ * Example: "1,00,000" or "1,00,00,000" or "10,00,000"
  */
 const isIndianFormat = (str: string): boolean => {
   const parts = str.split(",");
@@ -11,9 +12,37 @@ const isIndianFormat = (str: string): boolean => {
   const lastPart = parts[parts.length - 1];
   if (lastPart.length !== 3) return false;
 
-  // All other parts should be 2 digits
-  for (let i = 0; i < parts.length - 1; i++) {
+  // First part (leftmost) can be 1-2 digits
+  const firstPart = parts[0];
+  if (firstPart.length < 1 || firstPart.length > 3) return false;
+
+  // All other parts (between first and last) should be 2 digits
+  for (let i = 1; i < parts.length - 1; i++) {
     if (parts[i].length !== 2) return false;
+  }
+
+  return true;
+};
+
+/**
+ * Detects if a string follows International number format
+ * International format: Groups of 3 digits from right
+ * Example: "100,000" or "1,000,000"
+ */
+const isInternationalFormat = (str: string): boolean => {
+  const parts = str.split(",");
+  if (parts.length < 2) return false;
+
+  // All parts should be 3 digits, except possibly the first part
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (i === 0) {
+      // First part can be 1-3 digits
+      if (part.length < 1 || part.length > 3) return false;
+    } else {
+      // All other parts must be exactly 3 digits
+      if (part.length !== 3) return false;
+    }
   }
 
   return true;
@@ -29,7 +58,7 @@ const isIndianFormat = (str: string): boolean => {
  * @param input - Number, string, or BigInt in Indian format
  * @returns String (for number/string input), BigInt (for BigInt input), or null if invalid
  */
-export const toIntl = <T extends number | string | bigint>(
+export const convertToInternationalFormat = <T extends number | string | bigint>(
   input: T,
 ): T extends bigint ? bigint : string | null => {
   // Handle null, undefined, or empty string
@@ -48,10 +77,31 @@ export const toIntl = <T extends number | string | bigint>(
   if (typeof input === "string") {
     const trimmed = input.trim();
 
+    // Check for multiple decimal points
+    const decimalCount = (trimmed.match(/\./g) || []).length;
+    if (decimalCount > 1) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return null as any;
+    }
+
     // Split into integer and decimal parts
     const [integerPart, decimalPart] = trimmed.split(".");
     const isNegative = integerPart.startsWith("-");
     const absIntegerPart = isNegative ? integerPart.slice(1) : integerPart;
+
+    // Check if integer part is empty (string starting with decimal or only decimal point)
+    if (absIntegerPart === "") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return null as any;
+    }
+
+    // Check if string ends with decimal point (empty decimal part)
+    // If trimmed includes ".", then split will always return at least 2 elements
+    // So decimalPart will be "" (empty string) if there's nothing after the decimal
+    if (trimmed.includes(".") && decimalPart === "") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return null as any;
+    }
 
     // Check if it's already in Indian format
     const hasCommas = absIntegerPart.includes(",");
@@ -61,8 +111,14 @@ export const toIntl = <T extends number | string | bigint>(
       // Remove commas and get the actual number
       numericValue = absIntegerPart.replace(/,/g, "");
     } else if (hasCommas) {
-      // Might be international format or invalid, try to parse
-      numericValue = absIntegerPart.replace(/,/g, "");
+      // Check if it's international format, otherwise invalid
+      if (isInternationalFormat(absIntegerPart)) {
+        numericValue = absIntegerPart.replace(/,/g, "");
+      } else {
+        // Invalid comma placement
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return null as any;
+      }
     } else {
       // No commas, use as-is
       numericValue = absIntegerPart;
@@ -74,36 +130,23 @@ export const toIntl = <T extends number | string | bigint>(
       return null as any;
     }
 
-    // Check if it's a big number (needs BigInt handling)
-    const isBigNumber = numericValue.length > 15;
+    // Strip leading zeros, but keep at least one digit (so "000" becomes "0")
+    const normalizedValue = numericValue.replace(/^0+/, "") || "0";
 
-    // Format in international style
-    let formattedInteger: string;
+    // Format in international style using string manipulation to avoid precision loss
+    const digits = normalizedValue.split("").reverse();
+    const groups: string[] = [];
 
-    if (isBigNumber) {
-      // Use string manipulation for big numbers
-      const digits = numericValue.split("").reverse();
-      const groups: string[] = [];
-
-      for (let i = 0; i < digits.length; i += 3) {
-        groups.push(
-          digits
-            .slice(i, i + 3)
-            .reverse()
-            .join(""),
-        );
-      }
-
-      formattedInteger = groups.reverse().join(",");
-    } else {
-      // Use Number formatting for regular numbers
-      const num = Number(numericValue);
-      if (!Number.isFinite(num)) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return null as any;
-      }
-      formattedInteger = num.toLocaleString("en-US");
+    for (let i = 0; i < digits.length; i += 3) {
+      groups.push(
+        digits
+          .slice(i, i + 3)
+          .reverse()
+          .join(""),
+      );
     }
+
+    const formattedInteger = groups.reverse().join(",");
 
     // Add negative sign if needed
     const finalInteger = isNegative ? `-${formattedInteger}` : formattedInteger;
@@ -123,38 +166,27 @@ export const toIntl = <T extends number | string | bigint>(
       return null as any;
     }
 
-    // Split into integer and decimal parts
+    // Convert number to string to preserve precision
+    // For very large numbers or numbers with many decimal places, we need to be careful
     const numStr = input.toString();
     const [integerPart, decimalPart] = numStr.split(".");
     const isNegative = integerPart.startsWith("-");
     const absIntegerPart = isNegative ? integerPart.slice(1) : integerPart;
 
-    // Check if it's a big number (needs BigInt handling)
-    const isBigNumber = absIntegerPart.length > 15;
+    // Format in international style using string manipulation to avoid precision loss
+    const digits = absIntegerPart.split("").reverse();
+    const groups: string[] = [];
 
-    // Format in international style
-    let formattedInteger: string;
-
-    if (isBigNumber) {
-      // Use string manipulation for big numbers
-      const digits = absIntegerPart.split("").reverse();
-      const groups: string[] = [];
-
-      for (let i = 0; i < digits.length; i += 3) {
-        groups.push(
-          digits
-            .slice(i, i + 3)
-            .reverse()
-            .join(""),
-        );
-      }
-
-      formattedInteger = groups.reverse().join(",");
-    } else {
-      // Use Number formatting for regular numbers
-      const num = Number(absIntegerPart);
-      formattedInteger = num.toLocaleString("en-US");
+    for (let i = 0; i < digits.length; i += 3) {
+      groups.push(
+        digits
+          .slice(i, i + 3)
+          .reverse()
+          .join(""),
+      );
     }
+
+    const formattedInteger = groups.reverse().join(",");
 
     // Add negative sign if needed
     const finalInteger = isNegative ? `-${formattedInteger}` : formattedInteger;
