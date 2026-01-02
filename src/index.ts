@@ -1,1 +1,1 @@
-export { default as convertToInternationalFormat } from "./plugin/convertToInternationalFormat";
+export { default as convertToInternationalFormat } from "./plugins/convertToInternationalFormat";

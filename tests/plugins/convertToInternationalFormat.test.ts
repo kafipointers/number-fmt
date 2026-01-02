@@ -1,5 +1,5 @@
 import { expect, test, describe } from "vitest";
-import { convertToInternationalFormat } from "../src/utils/number-conversions";
+import convertToInternationalFormat from "../../src/plugins/convertToInternationalFormat";
 
 describe("convertToInternationalFormat", () => {
   describe("null, undefined, and empty inputs", () => {
