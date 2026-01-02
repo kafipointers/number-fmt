@@ -1,4 +1,4 @@
-export function convertToInternationalFormat(input: string | number): string | null {
+export default function convertToInternationalFormat(input: string | number): string | null {
   if (typeof input === "number") {
     if (!Number.isFinite(input)) return null;
     input = input.toString();
