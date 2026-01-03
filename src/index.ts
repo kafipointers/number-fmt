@@ -1,4 +1,1 @@
-export function fn() {
-  return "Hello, tsdown!";
-}
-console.log(fn());
+export { default as convertToInternationalFormat } from "./plugins/convertToInternationalFormat";
