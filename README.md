@@ -1,4 +1,4 @@
-# Conversion
+# number_fmt
 
 A TypeScript library for converting numbers between Indian and International number formatting systems.
 
