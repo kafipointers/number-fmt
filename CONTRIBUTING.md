@@ -1,34 +1,33 @@
 # Contributing
 
-Thanks for your interest in contributing to tailwind-randomizer. We're happy to have you here.
+Thanks for your interest in contributing to `number_fmt`. We're happy to have you here.
 
 Please take a moment to review this document before submitting your first pull request. We also strongly recommend that you check for open issues and pull requests to see if someone else is working on something similar.
 
-If you need any help, feel free to reach out to [@goyalsamarth](https://twitter.com/igoyalsamarth).
-
 ## About this repository
 
-This repository is a monorepo.
+This repository contains the `number_fmt` library - a TypeScript library for converting numbers between Indian and International number formatting systems.
 
-- We use [pnpm](https://pnpm.io) and [`workspaces`](https://pnpm.io/workspaces) for development.
-- We use [Turborepo](https://turbo.build/repo) as our build system.
+- We use [pnpm](https://pnpm.io) for package management.
+- We use [tsdown](https://github.com/egoist/tsdown) for building the library.
 - We use [changesets](https://github.com/changesets/changesets) for managing releases.
+- We use [Vitest](https://vitest.dev) for testing.
 
 ## Structure
 
 This repository is structured as follows:
 
 ```
-apps
-└── www
-packages
-└── tailwind-randomizer
+.
+├── src/
+│   ├── index.ts                    # Main entry point
+│   └── plugins/                    # Conversion plugins
+│       ├── convertToIndianFormat/  # Indian format converter
+│       ├── convertToInternationalFormat/  # International format converter
+│       └── README.md               # Plugin documentation
+├── tests/                          # Test files
+└── dist/                           # Build output (generated)
 ```
-
-| Path                           | Description                              |
-| ------------------------------ | ---------------------------------------- |
-| `apps/www`                     | The Next.js application for the website. |
-| `packages/tailwind-randomizer` | The `tailwind-randomizer` package.       |
 
 ## Development
 
@@ -39,13 +38,13 @@ You can fork this repo by clicking the fork button in the top right corner of th
 ### Clone on your local machine
 
 ```bash
-git clone https://github.com/your-username/tailwind-randomizer.git
+git clone https://github.com/your-username/number_fmt.git
 ```
 
 ### Navigate to project directory
 
 ```bash
-cd tailwind-randomizer
+cd number_fmt
 ```
 
 ### Create a new Branch
@@ -60,47 +59,47 @@ git checkout -b my-new-branch
 pnpm install
 ```
 
-### Run a workspace
+### Development workflow
 
-You can use the `pnpm --filter=[WORKSPACE]` command to start the development process for a workspace.
-
-#### Examples
-
-1. To run the `www` website:
+1. To build the library:
 
 ```bash
-pnpm --filter=www dev
+pnpm build
 ```
 
-1. To run the `tailwind-randomizer` package:
+2. To watch for changes during development:
 
 ```bash
-pnpm --filter=tailwind-randomizer dev
+pnpm dev
 ```
 
-## Running the CLI Locally
+3. To run tests:
 
-To run the CLI locally, you can follow the workflow:
+```bash
+pnpm test
+```
 
-1. Start by building the tailwind-randomizer package:
+4. To run type checking:
 
-   ```bash
-   pnpm build:randomizer
-   ```
+```bash
+pnpm typecheck
+```
 
-2. In another terminal tab, test the CLI by running:
+5. To lint the code:
 
-   ```bash
-   pnpm dev:www
-   ```
+```bash
+pnpm lint
+```
 
-   You should now see the website running, with the `tailwind-randomizer` applied.
+6. To format the code:
 
-This workflow ensures that you are running the most recent version of the registry and testing the CLI properly in your local environment.
+```bash
+pnpm format
+```
 
 ## Documentation
 
-The documentation for this project is located in the [README](./packages/tailwind-randomizer/README.md).
+The documentation for this project is located in the [README](./README.md). For detailed plugin usage examples, see the [Plugins README](./src/plugins/README.md).
 
 ## Commit Convention
 
@@ -136,11 +135,13 @@ If you are interested in the detailed specification you can visit
 ## Changesets
 
 We handle releases with [Changesets](https://github.com/changesets/changesets).
-If your change affects the plugin package, do remember to run the following command and proceed respectively.
+If your change affects the library (adds new features, fixes bugs, or changes the API), do remember to run the following command and proceed respectively.
 
 ```bash
 pnpm dlx @changesets/cli
 ```
+
+This will help you create a changeset describing your changes, which will be used during the next release.
 
 ## Testing
 
@@ -151,3 +152,7 @@ pnpm test
 ```
 
 Please ensure that the tests are passing when submitting a pull request. If you're adding new features, please include tests.
+
+The test files are located in the `tests/` directory and follow the same structure as the source code:
+- `tests/plugins/convertToIndianFormat.test.ts` - Tests for Indian format conversion
+- `tests/plugins/convertToInternationalFormat.test.ts` - Tests for International format conversion
