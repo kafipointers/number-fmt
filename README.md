@@ -1,112 +1,33 @@
-# conversion
+# Conversion
 
-A TypeScript package built with tsdown for creating modular, type-safe libraries.
+A TypeScript library for converting numbers between Indian and International number formatting systems.
 
-## Features
+## Overview
 
-- ⚡️ Fast builds with [tsdown](https://github.com/egoist/tsdown)
-- 🧪 Testing with [Vitest](https://vitest.dev/)
-- 📦 ESM module support
-- 🔍 TypeScript strict mode
-- 🎨 Code formatting with Prettier
-- 🐛 Linting with ESLint
-- 🪝 Git hooks with Husky
+This library is particularly useful for applications that need to display numbers in different regional formats, such as financial applications, e-commerce platforms, or any application serving users across different regions.
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- pnpm (recommended) or npm/yarn
 
 ## Installation
 
-Install dependencies:
-
 ```bash
-pnpm install
+npm install number_fmt
+# or
+pnpm install number_fmt
+# or
+yarn add number_fmt
 ```
 
-## Development
 
-### Build
+For detailed usage examples and API documentation, see the [Plugins README](./src/plugins/README.md).
 
-Build the library:
+## Contributing
 
-```bash
-pnpm build
-```
-
-Build in watch mode:
-
-```bash
-pnpm dev
-```
-
-### Testing
-
-Run unit tests:
-
-```bash
-pnpm test
-```
-
-### Type Checking
-
-Check TypeScript types:
-
-```bash
-pnpm typecheck
-```
-
-### Code Quality
-
-Lint the code:
-
-```bash
-pnpm lint
-```
-
-Fix linting issues automatically:
-
-```bash
-pnpm lint:fix
-```
-
-Format code with Prettier:
-
-```bash
-pnpm format
-```
-
-Check code formatting:
-
-```bash
-pnpm format:check
-```
-
-## Project Structure
-
-```
-conversion/
-├── src/              # Source files
-│   └── index.ts      # Main entry point
-├── tests/            # Test files
-│   └── index.test.ts # Unit tests
-├── dist/             # Build output (generated)
-├── tsconfig.json     # TypeScript configuration
-├── tsdown.config.ts  # Build configuration
-└── package.json      # Package configuration
-```
-
-## Scripts
-
-- `build` - Build the library for production
-- `dev` - Build in watch mode for development
-- `test` - Run unit tests with Vitest
-- `typecheck` - Type check without emitting files
-- `lint` - Run ESLint
-- `lint:fix` - Run ESLint and fix issues
-- `format` - Format code with Prettier
-- `format:check` - Check code formatting
-
-## Git Hooks
-
-This project uses Husky for git hooks. Pre-commit hooks automatically run linting and formatting on staged files.
+Please read the [contributing guide](/CONTRIBUTING.md).
 
 ## License
 
-MIT
+Licensed under the [MIT license](https://github.com/kafipointers/tailwind-randomizer/blob/main/LICENSE.md).
