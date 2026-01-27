@@ -1,4 +1,4 @@
-# number_fmt
+# number-fmt
 
 A TypeScript library for converting numbers between Indian and International number formatting systems.
 
@@ -14,13 +14,12 @@ This library is particularly useful for applications that need to display number
 ## Installation
 
 ```bash
-npm install number_fmt
+npm install number-fmt
 # or
-pnpm install number_fmt
+pnpm install number-fmt
 # or
-yarn add number_fmt
+yarn add number-fmt
 ```
-
 
 For detailed usage examples and API documentation, see the [Plugins README](./src/plugins/README.md).
 

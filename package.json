@@ -1,18 +1,8 @@
 {
-  "name": "tsdown-starter",
+  "name": "number-fmt",
+  "description": "Typescript library for number formatting (indian <-> intl)",
+  "version": "0.0.1",
   "type": "module",
-  "version": "0.0.0",
-  "description": "A starter for creating a TypeScript package.",
-  "author": "Author Name <author.name@mail.com>",
-  "license": "MIT",
-  "homepage": "https://github.com/author/library#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/author/library.git"
-  },
-  "bugs": {
-    "url": "https://github.com/author/library/issues"
-  },
   "exports": {
     ".": {
       "require": "./dist/index.cjs",
@@ -20,12 +10,6 @@
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.cts",
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
@@ -66,5 +50,30 @@
   "dependencies": {
     "@changesets/changelog-github": "^0.5.2",
     "@changesets/cli": "^2.29.8"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "kafipointers"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kafipointers/number-fmt.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "number-converter",
+    "typescript",
+    "number-formatting",
+    "indian-number-format",
+    "intl-number-format",
+    "number-fmt"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts"
 }
