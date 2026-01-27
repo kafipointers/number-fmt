@@ -30,4 +30,3 @@ Please read the [contributing guide](/CONTRIBUTING.md).
 ## License
 
 Licensed under the [MIT license](https://github.com/kafipointers/tailwind-randomizer/blob/main/LICENSE.md).
-
