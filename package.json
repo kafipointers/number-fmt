@@ -1,7 +1,7 @@
 {
   "name": "number-fmt",
   "description": "Typescript library for number formatting (indian <-> intl)",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "exports": {
     ".": {
