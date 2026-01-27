@@ -1,12 +1,12 @@
 # Contributing
 
-Thanks for your interest in contributing to `number_fmt`. We're happy to have you here.
+Thanks for your interest in contributing to `number-fmt`. We're happy to have you here.
 
 Please take a moment to review this document before submitting your first pull request. We also strongly recommend that you check for open issues and pull requests to see if someone else is working on something similar.
 
 ## About this repository
 
-This repository contains the `number_fmt` library - a TypeScript library for converting numbers between Indian and International number formatting systems.
+This repository contains the `number-fmt` library - a TypeScript library for converting numbers between Indian and International number formatting systems.
 
 - We use [pnpm](https://pnpm.io) for package management.
 - We use [tsdown](https://github.com/egoist/tsdown) for building the library.
@@ -38,13 +38,13 @@ You can fork this repo by clicking the fork button in the top right corner of th
 ### Clone on your local machine
 
 ```bash
-git clone https://github.com/your-username/number_fmt.git
+git clone https://github.com/your-username/number-fmtfmt.git
 ```
 
 ### Navigate to project directory
 
 ```bash
-cd number_fmt
+cd number-fmt
 ```
 
 ### Create a new Branch
@@ -67,31 +67,31 @@ pnpm install
 pnpm build
 ```
 
-2. To watch for changes during development:
+1. To watch for changes during development:
 
 ```bash
 pnpm dev
 ```
 
-3. To run tests:
+1. To run tests:
 
 ```bash
 pnpm test
 ```
 
-4. To run type checking:
+1. To run type checking:
 
 ```bash
 pnpm typecheck
 ```
 
-5. To lint the code:
+1. To lint the code:
 
 ```bash
 pnpm lint
 ```
 
-6. To format the code:
+1. To format the code:
 
 ```bash
 pnpm format
@@ -154,5 +154,7 @@ pnpm test
 Please ensure that the tests are passing when submitting a pull request. If you're adding new features, please include tests.
 
 The test files are located in the `tests/` directory and follow the same structure as the source code:
+
 - `tests/plugins/convertToIndianFormat.test.ts` - Tests for Indian format conversion
 - `tests/plugins/convertToInternationalFormat.test.ts` - Tests for International format conversion
+
